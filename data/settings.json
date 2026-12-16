@@ -1,5 +1,5 @@
 {
-  "brand_name": "Festivo",
+  "brand_name": "Золотая молодёжь",
   "accent_color": "#0A84FF",
   "logo_url": null,
   "welcome_text": {
@@ -36,5 +36,6 @@
   "card_holder": "FESTIVO MCHJ",
   "terms_url": null,
   "mode": "github",
-  "bot_username": "zalatie_bot"
+  "bot_username": "zalatie_bot",
+  "brand_name_uz": "Oltin yoshlar"
 }
