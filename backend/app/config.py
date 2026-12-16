@@ -10,7 +10,7 @@ class Settings(BaseSettings):
     model_config = SettingsConfigDict(env_file=".env", env_file_encoding="utf-8", extra="ignore")
 
     # --- общее ---
-    app_name: str = "Festivo"
+    app_name: str = "Золотая молодёжь"
     # Адрес, по которому открывается приложение. Для локальной работы —
     # localhost; для синей кнопки в Telegram нужен https (туннель или домен).
     public_url: str = "http://localhost:8080"

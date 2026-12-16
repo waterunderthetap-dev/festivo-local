@@ -463,9 +463,9 @@ async def prepare(bot: Bot) -> None:
         )
     )
     commands = {
-        "ru": [("start", "Открыть Festivo"), ("group", "Наша группа"), ("myid", "Мой Telegram ID"), ("help", "Помощь")],
-        "uz": [("start", "Festivo'ni ochish"), ("group", "Bizning guruh"), ("myid", "Telegram ID"), ("help", "Yordam")],
-        "en": [("start", "Open Festivo"), ("group", "Our group"), ("myid", "My Telegram ID"), ("help", "Help")],
+        "ru": [("start", "Открыть приложение"), ("group", "Наша группа"), ("myid", "Мой Telegram ID"), ("help", "Помощь")],
+        "uz": [("start", "Ilovani ochish"), ("group", "Bizning guruh"), ("myid", "Telegram ID"), ("help", "Yordam")],
+        "en": [("start", "Open the app"), ("group", "Our group"), ("myid", "My Telegram ID"), ("help", "Help")],
     }
     for lang, items in commands.items():
         try:

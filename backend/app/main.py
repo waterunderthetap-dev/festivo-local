@@ -32,7 +32,7 @@ async def lifespan(app: FastAPI):
     yield
 
 
-app = FastAPI(title="Festivo API", version="1.0.0", lifespan=lifespan)
+app = FastAPI(title="Golden Youth API", version="1.0.0", lifespan=lifespan)
 
 app.add_middleware(
     CORSMiddleware,
@@ -84,7 +84,7 @@ async def _alert_admins(text: str) -> None:
     _ALERT_LAST[key] = now_ts
     for admin_id in settings.admin_id_list:
         try:
-            await notify.send_message(admin_id, f"🚨 <b>Ошибка Festivo</b>\n<code>{text[:900]}</code>")
+            await notify.send_message(admin_id, f"🚨 <b>Ошибка «Золотая молодёжь»</b>\n<code>{text[:900]}</code>")
         except Exception:
             pass
 

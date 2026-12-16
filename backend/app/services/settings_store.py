@@ -7,7 +7,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from app.models import Setting
 
 DEFAULT_SETTINGS: dict = {
-    "brand_name": "Festivo",
+    "brand_name": "Золотая молодёжь",
     "accent_color": "#0A84FF",
     "logo_url": None,
     "support_contact": None,  # ник поддержки, если задан — показываем кнопкой
@@ -21,7 +21,7 @@ DEFAULT_SETTINGS: dict = {
     "instagram_url": None,
     "telegram_group_url": "https://t.me/zalatie",
     "telegram_channel_url": None,
-    # Обязательная подписка перед кнопкой Mini App: [{"username": "festivo_news", "title": "Festivo news"}]
+    # Обязательная подписка перед кнопкой Mini App: [{"username": "festivo_news", "title": "Золотая молодёжь"}]
     # Группа/канал, на которые обязательна подписка. Бот должен быть админом.
     "required_channels": [
         {"username": "zalatie", "title": "Zalatie", "url": "https://t.me/zalatie"}

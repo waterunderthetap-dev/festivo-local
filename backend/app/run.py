@@ -1,4 +1,4 @@
-"""Локальный запуск Festivo: API + Mini App + бот + воркер в одном процессе.
+"""Локальный запуск «Золотой молодёжи»: API + Mini App + бот + воркер в одном процессе.
 
 Зачем так: один процесс — меньше точек отказа и никаких лимитов хостингов.
 Бот работает опросом (long polling), поэтому публичный IP и домен не нужны.
@@ -115,7 +115,7 @@ async def amain() -> None:
         with contextlib.suppress(NotImplementedError):
             loop.add_signal_handler(sig, stop.set)
 
-    log.info("Festivo · %s · БД: %s", settings.public_url, settings.database_url.split("///")[-1])
+    log.info("Золотая молодёжь · %s · БД: %s", settings.public_url, settings.database_url.split("///")[-1])
     await asyncio.gather(
         supervise("API", serve_api, stop),
         supervise("бот", serve_bot, stop),
