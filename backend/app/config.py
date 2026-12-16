@@ -1,6 +1,8 @@
 """Настройки приложения. Всё берётся из переменных окружения / .env."""
 from functools import lru_cache
+from pathlib import Path
 
+from pydantic import model_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
@@ -49,6 +51,23 @@ class Settings(BaseSettings):
     click_merchant_id: str = ""
     click_merchant_user_id: str = ""
     click_secret_key: str = ""
+
+    @model_validator(mode="after")
+    def _anchor_local_paths(self) -> "Settings":
+        """Относительные пути (SQLite, медиа) привязываем к корню проекта.
+
+        Иначе `seed_demo` из backend/ и сервер из корня работали бы с РАЗНЫМИ
+        файлами базы, и после сидирования приложение выглядело пустым.
+        """
+        root = Path(__file__).resolve().parents[2]
+        prefix = "sqlite+aiosqlite:///"
+        if self.database_url.startswith(prefix):
+            raw = self.database_url[len(prefix):]
+            if raw and not raw.startswith("/") and ":" not in raw[:3]:
+                self.database_url = prefix + str((root / raw).resolve())
+        if self.media_dir.startswith("./") or self.media_dir == ".":
+            self.media_dir = str((root / self.media_dir).resolve())
+        return self
 
     @staticmethod
     def _parse_ids(raw: str) -> list[int]:
