@@ -1,0 +1,30 @@
+name: ci
+
+# Только проверка кода: сам Festivo работает локально, Actions его не запускает.
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Зависимости
+        run: pip install -q -r requirements.txt -r requirements-dev.txt
+      - name: Тесты бэкенда
+        working-directory: backend
+        run: PYTHONPATH=. python -m pytest -q
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+          cache-dependency-path: miniapp/package-lock.json
+      - name: Сборка Mini App
+        working-directory: miniapp
+        run: npm ci --silent && npm run build

@@ -1,0 +1,23 @@
+# Автозапуск Festivo на Linux (systemd): работает после перезагрузки, сам поднимается.
+#   sudo cp deploy/festivo.service /etc/systemd/system/
+#   sudo systemctl daemon-reload && sudo systemctl enable --now festivo
+#   journalctl -u festivo -f
+[Unit]
+Description=Festivo — Mini App и бот
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=festivo
+WorkingDirectory=/opt/festivo
+Environment=PYTHONPATH=/opt/festivo/backend:/opt/festivo
+ExecStart=/opt/festivo/.venv/bin/python -m app.run
+Restart=always
+RestartSec=5
+LimitNOFILE=65535
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target

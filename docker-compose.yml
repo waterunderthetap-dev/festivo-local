@@ -1,0 +1,23 @@
+name: festivo
+
+# Локальный режим 24/7: одна команда, без лимитов, данные в папке ./storage.
+#   docker compose up -d      → запуск в фоне навсегда (restart: unless-stopped)
+#   docker compose logs -f    → смотреть логи
+#   docker compose down       → остановить
+services:
+  festivo:
+    build: .
+    restart: unless-stopped
+    env_file: .env
+    ports:
+      - "8080:8080"
+    volumes:
+      - ./storage:/srv/storage
+    environment:
+      DATABASE_URL: sqlite+aiosqlite:////srv/storage/festivo.db
+      MEDIA_DIR: /srv/storage/media
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"

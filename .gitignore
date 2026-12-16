@@ -1,0 +1,14 @@
+# секреты и данные — только локально
+.env
+*.db
+*.sqlite3
+media/
+storage/
+
+# сборка
+node_modules/
+__pycache__/
+.pytest_cache/
+*.pyc
+.venv/
+.bin/
